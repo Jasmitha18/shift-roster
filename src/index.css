@@ -1,0 +1,12 @@
+@import "tailwindcss";
+@layer base {
+body { @apply bg-slate-50 text-slate-900; font-family: "Segoe UI", system-ui, sans-serif; }
+input, select { @apply border border-slate-300 rounded px-2 py-1 bg-white; }
+button { @apply bg-teal-800 text-white rounded px-3 py-1.5 cursor-pointer; }
+th, td { @apply border border-slate-200 px-2 py-1 text-left align-top; }
+table { @apply bg-white text-sm w-full shadow-sm; }
+h2 { @apply text-lg font-semibold mt-4 mb-2; }
+th { @apply bg-slate-100; }
+input, select, button { @apply rounded-lg; }
+}
+@media print { nav, button, .noprint { display: none !important; } }
