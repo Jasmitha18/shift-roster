@@ -2,7 +2,13 @@ import './config.js';
 import mongoose from 'mongoose';
 import { defaults } from './scheduler.js';
 import { createApp } from './app.js';
-const { MONGO_URL = 'mongodb://127.0.0.1:27017/roster', JWT_SECRET, SETUP_KEY, HOST = '127.0.0.1', PORT = 4000 } = process.env;
+const {
+  MONGO_URL = 'mongodb://127.0.0.1:27017/roster',
+  JWT_SECRET,
+  SETUP_KEY,
+  HOST = '0.0.0.0',
+  PORT = 4000
+} = process.env;
 if (!JWT_SECRET || JWT_SECRET.length < 32 || /\s/.test(JWT_SECRET)) throw Error('JWT_SECRET in .env must be a random code of 32+ characters (the printed result, not the command)');
 if (!SETUP_KEY) console.warn('SETUP_KEY is empty in .env: the admin account cannot be created');
 await mongoose.connect(MONGO_URL);
@@ -37,4 +43,7 @@ const store = {
   get: () => State.findById('main').lean(),
   put: async (data, version) => (await State.updateOne({ _id: 'main', version }, { data, version: version + 1 })).modifiedCount === 1
 };
-createApp(store, users, { secret: JWT_SECRET, setupKey: SETUP_KEY }).listen(PORT, HOST, () => console.log(`http://localhost:${PORT}`));
+createApp(store, users, { secret: JWT_SECRET, setupKey: SETUP_KEY })
+  .listen(PORT, "0.0.0.0", () => {
+    console.log(`Server running on port ${PORT}`);
+  });
